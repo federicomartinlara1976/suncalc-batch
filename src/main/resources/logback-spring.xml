@@ -3,7 +3,7 @@
 
 	<springProperty name="LOG_LEVEL" source="log.level" defaultValue="info"/>
 	<springProperty name="PROFILE_ACTIVE" source="spring.profiles.active" defaultValue="dev"/>
-	<springProperty name="GRAYLOG_SERVER" source="graylog.server" defaultValue="localhost"/>
+	<springProperty name="GRAYLOG_SERVER" source="graylog.server" defaultValue="192.168.1.135"/>
 	<springProperty name="GRAYLOG_PORT" source="graylog.port" defaultValue="12201"/>
 
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
@@ -36,7 +36,7 @@
                 <pattern>%m%n</pattern>
             </fullPatternLayout>
             <numbersAsString>false</numbersAsString>
-            <staticField>application:springboot-ia-test</staticField>
+            <staticField>application:suncalc-batch</staticField>
             <staticField>environment:${PROFILE_ACTIVE}</staticField>
         </encoder>
     </appender>
