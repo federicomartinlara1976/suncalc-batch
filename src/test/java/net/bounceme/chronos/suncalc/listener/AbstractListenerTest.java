@@ -1,10 +1,10 @@
 package net.bounceme.chronos.suncalc.listener;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 import static org.mockito.Mockito.when;
 
 import java.time.Duration;
-import static org.awaitility.Awaitility.await;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -17,7 +17,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.LoggerFactory;
-import org.springframework.batch.core.JobExecution;
+import org.springframework.batch.core.job.JobExecution;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
@@ -46,7 +46,7 @@ class AbstractListenerTest {
         listAppender.start();
         logger.addAppender(listAppender);
 
-        when(jobExecution.getJobId()).thenReturn(JOB_ID);
+        when(jobExecution.getId()).thenReturn(JOB_ID);
     }
 
     @AfterEach

@@ -2,7 +2,7 @@ package net.bounceme.chronos.suncalc.writer;
 
 import java.util.Objects;
 
-import org.springframework.batch.item.Chunk;
+import org.springframework.batch.infrastructure.item.Chunk;
 import org.springframework.stereotype.Component;
 
 import lombok.SneakyThrows;

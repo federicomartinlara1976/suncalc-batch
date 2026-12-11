@@ -6,8 +6,8 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 
-import org.springframework.batch.core.JobParameter;
-import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.job.parameters.JobParameter;
+import org.springframework.batch.core.job.parameters.JobParameters;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
@@ -44,7 +44,7 @@ public class FromDateRegisterItemReader extends AbstractItemReader {
 
 		Assert.notNull(pDate, "No se ha obtenido la fecha");
 
-		String date = (String) pDate.getValue();
+		String date = (String) pDate.value();
 
 		records = new ArrayList<>();
 		

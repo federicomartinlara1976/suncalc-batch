@@ -23,12 +23,12 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.batch.core.ExitStatus;
-import org.springframework.batch.core.Job;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.JobInstance;
-import org.springframework.batch.core.JobParameters;
-import org.springframework.batch.core.explore.JobExplorer;
+import org.springframework.batch.core.job.Job;
+import org.springframework.batch.core.job.JobExecution;
+import org.springframework.batch.core.job.JobInstance;
+import org.springframework.batch.core.job.parameters.JobParameters;
 import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.repository.explore.JobExplorer;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.env.Environment;
 
@@ -173,7 +173,7 @@ class JobServiceImplTest {
             verify(jobLauncher).run(any(Job.class), paramsCaptor.capture());
             JobParameters params = paramsCaptor.getValue();
             
-            Object yearValue = params.getParameter("year").getValue();
+            Object yearValue = params.getParameter("year").value();
             assertThat(yearValue)
             	.isInstanceOf(Integer.class)
             	.isEqualTo(2024);
@@ -216,12 +216,12 @@ class JobServiceImplTest {
             verify(jobLauncher).run(any(Job.class), paramsCaptor.capture());
             JobParameters params = paramsCaptor.getValue();
             
-            Object yearValue = params.getParameter("year").getValue();
+            Object yearValue = params.getParameter("year").value();
             assertThat(yearValue)
             	.isInstanceOf(Integer.class)
             	.isEqualTo(2024);
             
-            Object monthValue = params.getParameter("month").getValue();
+            Object monthValue = params.getParameter("month").value();
             assertThat(monthValue)
             	.isInstanceOf(Integer.class)
             	.isEqualTo(6);

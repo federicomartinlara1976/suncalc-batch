@@ -21,8 +21,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.batch.core.BatchStatus;
 import org.springframework.batch.core.ExitStatus;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.item.ExecutionContext;
+import org.springframework.batch.core.job.JobExecution;
+import org.springframework.batch.infrastructure.item.ExecutionContext;
 
 import net.bounceme.chronos.suncalc.model.Execution;
 
@@ -42,7 +42,7 @@ class StatExecutionsListenerTest {
     @BeforeEach
     void setUp() {
         executionContext = new ExecutionContext();
-        lenient().when(jobExecution.getJobId()).thenReturn(1L);
+        lenient().when(jobExecution.getId()).thenReturn(1L);
     }
 
     // ==================================================================
