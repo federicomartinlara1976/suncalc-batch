@@ -67,7 +67,7 @@ class FromDateRegisterItemReaderTest {
      * devuelve JobParameters con "fecha" = value.
      */
     private void stubFechaParam(String value) {
-        JobParameter<String> pDate = new JobParameter<>(value, String.class);
+        JobParameter<String> pDate = new JobParameter<>(DATE_PARAM, value, String.class);
         JobParameters params = mock(JobParameters.class);
         doReturn(pDate).when(params).getParameter(DATE_PARAM);
         when(jobExecution.getJobParameters()).thenReturn(params);

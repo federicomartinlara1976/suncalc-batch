@@ -76,8 +76,8 @@ class MonthRegisterItemReaderTest {
 
     private void stubParams(Integer year, Integer month) {
         JobParameters params = mock(JobParameters.class);
-        JobParameter<Integer> yearParam  = (year  != null) ? new JobParameter<>(year,  Integer.class) : null;
-        JobParameter<Integer> monthParam = (month != null) ? new JobParameter<>(month, Integer.class) : null;
+        JobParameter<Integer> yearParam  = (year  != null) ? new JobParameter<>(YEAR_KEY, year,  Integer.class) : null;
+        JobParameter<Integer> monthParam = (month != null) ? new JobParameter<>(MONTH_KEY, month, Integer.class) : null;
         lenient().doReturn(yearParam).when(params).getParameter(YEAR_KEY);
         lenient().doReturn(monthParam).when(params).getParameter(MONTH_KEY);
         when(jobExecution.getJobParameters()).thenReturn(params);
