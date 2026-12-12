@@ -49,8 +49,7 @@ class CustomChunkListenerTest {
     @DisplayName("beforeChunk")
     class BeforeChunkTests {
 
-        @SuppressWarnings("unchecked")
-		@Test
+        @Test
         @DisplayName("Registra 'Before chunk' a nivel DEBUG")
         void beforeChunk_registraLogDebug() {
             // Act
@@ -63,8 +62,7 @@ class CustomChunkListenerTest {
             assertThat(event.getFormattedMessage()).isEqualTo("Before chunk");
         }
 
-        @SuppressWarnings("unchecked")
-		@Test
+        @Test
         @DisplayName("No depende del ChunkContext (acepta null)")
         void beforeChunk_noDependeDelContext() {
             // Act / Assert
@@ -72,8 +70,7 @@ class CustomChunkListenerTest {
                     .doesNotThrowAnyException();
         }
 
-        @SuppressWarnings("unchecked")
-		@Test
+        @Test
         @DisplayName("Cada llamada emite un nuevo log")
         void beforeChunk_multiplesLlamadas_multiplesLogs() {
             // Act
@@ -97,8 +94,7 @@ class CustomChunkListenerTest {
     @DisplayName("afterChunk")
     class AfterChunkTests {
 
-        @SuppressWarnings("unchecked")
-		@Test
+        @Test
         @DisplayName("Registra 'After chunk' a nivel DEBUG")
         void afterChunk_registraLogDebug() {
             // Act
@@ -111,8 +107,7 @@ class CustomChunkListenerTest {
             assertThat(event.getFormattedMessage()).isEqualTo("After chunk");
         }
 
-        @SuppressWarnings("unchecked")
-		@Test
+        @Test
         @DisplayName("No depende del ChunkContext (acepta null)")
         void afterChunk_noDependeDelContext() {
             // Act / Assert
@@ -133,7 +128,7 @@ class CustomChunkListenerTest {
         @DisplayName("Registra 'After chunk: error' a nivel DEBUG")
         void afterChunkError_registraLogDebug() {
             // Act
-            listener.afterChunkError(null);
+        	listener.onChunkError(new RuntimeException("boom"), emptyChunk());
 
             // Assert
             assertThat(listAppender.list).hasSize(1);
@@ -146,7 +141,7 @@ class CustomChunkListenerTest {
         @DisplayName("No depende del ChunkContext (acepta null)")
         void afterChunkError_noDependeDelContext() {
             // Act / Assert
-            assertThatCode(() -> listener.afterChunkError(null))
+            assertThatCode(() -> listener.onChunkError(new RuntimeException("boom"), emptyChunk()))
                     .doesNotThrowAnyException();
         }
     }
@@ -159,14 +154,13 @@ class CustomChunkListenerTest {
     @DisplayName("Comportamiento conjunto")
     class ConjuntoTests {
 
-        @SuppressWarnings("unchecked")
-		@Test
+        @Test
         @DisplayName("Los 3 métodos producen mensajes distintos")
         void tresMetodos_mensajesDistintos() {
             // Act
             listener.beforeChunk(emptyChunk());
             listener.afterChunk(emptyChunk());
-            listener.afterChunkError(null);
+            listener.onChunkError(new RuntimeException("boom"), emptyChunk());
 
             // Assert
             assertThat(listAppender.list)
@@ -175,14 +169,13 @@ class CustomChunkListenerTest {
                     .containsExactly("Before chunk", "After chunk", "After chunk: error");
         }
 
-        @SuppressWarnings("unchecked")
-		@Test
+        @Test
         @DisplayName("Todos los logs están a nivel DEBUG, ninguno a INFO o superior")
         void tresMetodos_todosDebug() {
             // Act
             listener.beforeChunk(emptyChunk());
             listener.afterChunk(emptyChunk());
-            listener.afterChunkError(null);
+            listener.onChunkError(new RuntimeException("boom"), emptyChunk());
 
             // Assert
             assertThat(listAppender.list)
@@ -190,8 +183,8 @@ class CustomChunkListenerTest {
         }
     }
     
-    @SuppressWarnings("unchecked")
-	private Chunk emptyChunk() {
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+	private Chunk<?> emptyChunk() {
         return new Chunk(java.util.List.of());
     }
 }
