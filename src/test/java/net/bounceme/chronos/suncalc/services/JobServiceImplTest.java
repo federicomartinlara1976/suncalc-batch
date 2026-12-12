@@ -27,8 +27,8 @@ import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.job.JobExecution;
 import org.springframework.batch.core.job.JobInstance;
 import org.springframework.batch.core.job.parameters.JobParameters;
-import org.springframework.batch.core.launch.JobLauncher;
-import org.springframework.batch.core.repository.explore.JobExplorer;
+import org.springframework.batch.core.launch.JobOperator;
+import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.env.Environment;
 
@@ -43,8 +43,8 @@ class JobServiceImplTest {
     private static final String JOB_NAME = "miJob";
 
     @Mock private ApplicationContext ctx;
-    @Mock private JobLauncher jobLauncher;
-    @Mock private JobExplorer jobExplorer;
+    @Mock private JobOperator jobLauncher;
+    @Mock private JobRepository jobExplorer;
     @Mock private Environment env;
 
     @InjectMocks private JobServiceImpl service;
