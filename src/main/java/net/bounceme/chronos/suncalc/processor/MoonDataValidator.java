@@ -10,11 +10,11 @@ import org.springframework.stereotype.Component;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.ValidationException;
-import jakarta.validation.Validator;
 import lombok.extern.slf4j.Slf4j;
 import net.bounceme.chronos.suncalc.model.MoonData;
 import net.bounceme.chronos.suncalc.model.Registro;
 import net.bounceme.chronos.suncalc.validation.ValidatorService;
+import net.bounceme.chronos.suncalc.validation.validator.Validator;
 
 /**
  * @author federico
