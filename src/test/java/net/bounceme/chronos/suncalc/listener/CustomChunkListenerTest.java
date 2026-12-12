@@ -9,6 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
+import org.springframework.batch.infrastructure.item.Chunk;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
@@ -48,11 +49,12 @@ class CustomChunkListenerTest {
     @DisplayName("beforeChunk")
     class BeforeChunkTests {
 
-        @Test
+        @SuppressWarnings("unchecked")
+		@Test
         @DisplayName("Registra 'Before chunk' a nivel DEBUG")
         void beforeChunk_registraLogDebug() {
             // Act
-            listener.beforeChunk(null);
+            listener.beforeChunk(emptyChunk());
 
             // Assert
             assertThat(listAppender.list).hasSize(1);
@@ -61,21 +63,23 @@ class CustomChunkListenerTest {
             assertThat(event.getFormattedMessage()).isEqualTo("Before chunk");
         }
 
-        @Test
+        @SuppressWarnings("unchecked")
+		@Test
         @DisplayName("No depende del ChunkContext (acepta null)")
         void beforeChunk_noDependeDelContext() {
             // Act / Assert
-            assertThatCode(() -> listener.beforeChunk(null))
+            assertThatCode(() -> listener.beforeChunk(emptyChunk()))
                     .doesNotThrowAnyException();
         }
 
-        @Test
+        @SuppressWarnings("unchecked")
+		@Test
         @DisplayName("Cada llamada emite un nuevo log")
         void beforeChunk_multiplesLlamadas_multiplesLogs() {
             // Act
-            listener.beforeChunk(null);
-            listener.beforeChunk(null);
-            listener.beforeChunk(null);
+            listener.beforeChunk(emptyChunk());
+            listener.beforeChunk(emptyChunk());
+            listener.beforeChunk(emptyChunk());
 
             // Assert
             assertThat(listAppender.list).hasSize(3);
@@ -93,11 +97,12 @@ class CustomChunkListenerTest {
     @DisplayName("afterChunk")
     class AfterChunkTests {
 
-        @Test
+        @SuppressWarnings("unchecked")
+		@Test
         @DisplayName("Registra 'After chunk' a nivel DEBUG")
         void afterChunk_registraLogDebug() {
             // Act
-            listener.afterChunk(null);
+            listener.afterChunk(emptyChunk());
 
             // Assert
             assertThat(listAppender.list).hasSize(1);
@@ -106,11 +111,12 @@ class CustomChunkListenerTest {
             assertThat(event.getFormattedMessage()).isEqualTo("After chunk");
         }
 
-        @Test
+        @SuppressWarnings("unchecked")
+		@Test
         @DisplayName("No depende del ChunkContext (acepta null)")
         void afterChunk_noDependeDelContext() {
             // Act / Assert
-            assertThatCode(() -> listener.afterChunk(null))
+            assertThatCode(() -> listener.afterChunk(emptyChunk()))
                     .doesNotThrowAnyException();
         }
     }
@@ -153,12 +159,13 @@ class CustomChunkListenerTest {
     @DisplayName("Comportamiento conjunto")
     class ConjuntoTests {
 
-        @Test
+        @SuppressWarnings("unchecked")
+		@Test
         @DisplayName("Los 3 métodos producen mensajes distintos")
         void tresMetodos_mensajesDistintos() {
             // Act
-            listener.beforeChunk(null);
-            listener.afterChunk(null);
+            listener.beforeChunk(emptyChunk());
+            listener.afterChunk(emptyChunk());
             listener.afterChunkError(null);
 
             // Assert
@@ -168,17 +175,23 @@ class CustomChunkListenerTest {
                     .containsExactly("Before chunk", "After chunk", "After chunk: error");
         }
 
-        @Test
+        @SuppressWarnings("unchecked")
+		@Test
         @DisplayName("Todos los logs están a nivel DEBUG, ninguno a INFO o superior")
         void tresMetodos_todosDebug() {
             // Act
-            listener.beforeChunk(null);
-            listener.afterChunk(null);
+            listener.beforeChunk(emptyChunk());
+            listener.afterChunk(emptyChunk());
             listener.afterChunkError(null);
 
             // Assert
             assertThat(listAppender.list)
                     .allSatisfy(event -> assertThat(event.getLevel()).isEqualTo(Level.DEBUG));
         }
+    }
+    
+    @SuppressWarnings("unchecked")
+	private Chunk emptyChunk() {
+        return new Chunk(java.util.List.of());
     }
 }
