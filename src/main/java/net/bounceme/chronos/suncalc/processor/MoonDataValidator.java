@@ -22,7 +22,8 @@ import net.bounceme.chronos.suncalc.validation.validator.Validator;
  */
 @Component
 @Slf4j
-public class MoonDataValidator implements Validator<Registro<MoonData>> {
+public class MoonDataValidator implements Validator<Registro<MoonData>>,
+	org.springframework.batch.infrastructure.item.validator.Validator<Registro<MoonData>> {
 
 	@Autowired
 	@Qualifier("dateFormat")

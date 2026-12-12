@@ -22,7 +22,8 @@ import net.bounceme.chronos.suncalc.validation.validator.Validator;
  */
 @Component
 @Slf4j
-public class TimeDataValidator implements Validator<Registro<TimeData>> {
+public class TimeDataValidator implements Validator<Registro<TimeData>>,
+org.springframework.batch.infrastructure.item.validator.Validator<Registro<TimeData>> {
 
 	@Autowired
 	@Qualifier("dateFormat")
