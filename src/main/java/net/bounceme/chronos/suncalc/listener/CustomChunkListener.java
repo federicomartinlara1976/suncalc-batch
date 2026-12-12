@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Component
 @Slf4j
+@Deprecated(since = "1.0.7", forRemoval = true)
 public class CustomChunkListener implements ChunkListener {
 
 	@Override

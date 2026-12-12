@@ -17,6 +17,7 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 
 @DisplayName("CustomChunkListener - listener de chunks que solo registra en log")
+@Deprecated(since = "1.0.7", forRemoval = true)
 class CustomChunkListenerTest {
 
     private CustomChunkListener listener;
