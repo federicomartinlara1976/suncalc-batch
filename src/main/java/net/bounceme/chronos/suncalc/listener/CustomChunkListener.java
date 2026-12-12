@@ -6,6 +6,9 @@ import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
 
+/**
+ * @deprecated
+ */
 @Component
 @Slf4j
 @Deprecated(since = "1.0.7", forRemoval = true)
