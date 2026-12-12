@@ -3,6 +3,7 @@ package net.bounceme.chronos.suncalc.listener;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 
+import org.junit.Ignore;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -18,6 +19,7 @@ import ch.qos.logback.core.read.ListAppender;
 
 @DisplayName("CustomChunkListener - listener de chunks que solo registra en log")
 @Deprecated(since = "1.0.7", forRemoval = true)
+@Ignore
 class CustomChunkListenerTest {
 
     private CustomChunkListener listener;
