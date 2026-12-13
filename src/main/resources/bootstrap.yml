@@ -1,7 +1,7 @@
 spring:
   application:
     name: suncalc-batch
-    version: 1.0.7
+    version: 1.1.0
   
   config.import: "optional:configserver:"
   cloud:
