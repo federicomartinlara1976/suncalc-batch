@@ -23,7 +23,6 @@
 					
 					<batch:listeners>
 						<batch:listener ref="customSkipListener" />
-						<batch:listener ref="customChunkListener" />
 					</batch:listeners>
 				</batch:chunk>
 			</batch:tasklet>
