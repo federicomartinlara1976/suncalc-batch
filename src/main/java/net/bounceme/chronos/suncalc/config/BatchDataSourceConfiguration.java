@@ -16,7 +16,7 @@ public class BatchDataSourceConfiguration {
 
 	@Bean
 	@Primary
-	public DataSource dataSource(@Autowired BatchProperties c3P0Properties) throws PropertyVetoException {
+	DataSource dataSource(@Autowired BatchProperties c3P0Properties) throws PropertyVetoException {
 		ComboPooledDataSource pooledDataSource = new ComboPooledDataSource();
 		pooledDataSource.setDriverClass(c3P0Properties.getDriverClass());
 		pooledDataSource.setUser(c3P0Properties.getUser());

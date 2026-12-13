@@ -8,6 +8,8 @@ import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.validation.constraints.AssertTrue;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -32,14 +34,19 @@ public class TimeData implements Serializable {
     @Field("_id")
 	private String id;
 
+	@JsonFormat(shape = JsonFormat.Shape.NUMBER)
 	private Date dawn;
 	
+	@JsonFormat(shape = JsonFormat.Shape.NUMBER)
 	private Date sunrise;
 	
+	@JsonFormat(shape = JsonFormat.Shape.NUMBER)
 	private Date culmination;
 	
+	@JsonFormat(shape = JsonFormat.Shape.NUMBER)
 	private Date sunset;
 	
+	@JsonFormat(shape = JsonFormat.Shape.NUMBER)
 	private Date dusk;
 	
 	@Transient
