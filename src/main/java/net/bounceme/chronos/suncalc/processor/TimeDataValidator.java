@@ -3,6 +3,7 @@ package net.bounceme.chronos.suncalc.processor;
 import java.text.SimpleDateFormat;
 import java.util.Objects;
 
+import org.springframework.batch.infrastructure.item.validator.Validator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
@@ -14,7 +15,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.bounceme.chronos.suncalc.model.Registro;
 import net.bounceme.chronos.suncalc.model.TimeData;
 import net.bounceme.chronos.suncalc.validation.ValidatorService;
-import net.bounceme.chronos.suncalc.validation.validator.Validator;
 
 /**
  * @author federico
@@ -22,8 +22,7 @@ import net.bounceme.chronos.suncalc.validation.validator.Validator;
  */
 @Component
 @Slf4j
-public class TimeDataValidator implements Validator<Registro<TimeData>>,
-org.springframework.batch.infrastructure.item.validator.Validator<Registro<TimeData>> {
+public class TimeDataValidator implements Validator<Registro<TimeData>> {
 
 	@Autowired
 	@Qualifier("dateFormat")
