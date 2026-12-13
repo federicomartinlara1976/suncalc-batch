@@ -7,19 +7,19 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.3.1</version>
+		<version>4.1.3</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 
 	<groupId>net.bounceme.chronos</groupId>
 	<artifactId>suncalc-batch</artifactId>
-	<version>1.0.7</version>
+	<version>1.1.0</version>
 	<name>suncalc-batch</name>
 	<description>Recover data from Suncalc.org</description>
 
 	<properties>
 		<java.version>21</java.version>
-		<spring-cloud.version>2023.0.5</spring-cloud.version>
+		<spring-cloud.version>2025.1.4</spring-cloud.version>
 		
 		<sonar.java.source>14</sonar.java.source>
 		<sonar.dynamicAnalysis>reuseReports</sonar.dynamicAnalysis>
@@ -304,6 +304,7 @@
 			    <artifactId>maven-surefire-plugin</artifactId>
 			    <configuration>
 			        <argLine>
+			        	@{argLine}
 			            --add-opens java.base/java.lang=ALL-UNNAMED
 			            --add-opens java.base/java.util=ALL-UNNAMED
 			            --add-opens java.base/java.lang.reflect=ALL-UNNAMED

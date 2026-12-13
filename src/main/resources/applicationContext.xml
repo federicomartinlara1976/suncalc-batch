@@ -17,11 +17,6 @@
 	<batch:job-repository id="jobRepository"
 		data-source="dataSource" transaction-manager="transactionManager"
 		isolation-level-for-create="SERIALIZABLE" table-prefix="BATCH_" />
-
-	<bean id="jobLauncher"
-		class="org.springframework.batch.core.launch.support.SimpleJobLauncher">
-		<property name="jobRepository" ref="jobRepository" />
-	</bean>
 	
 	<bean id="taskExecutor"
 		class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
@@ -29,12 +24,12 @@
 		<property name="maxPoolSize" value="5"/>
 	</bean>
 	
-	<bean id="timeDataProcessor" class="org.springframework.batch.item.validator.ValidatingItemProcessor">
+	<bean id="timeDataProcessor" class="org.springframework.batch.infrastructure.item.validator.ValidatingItemProcessor">
 		<property name="filter" value="false" />
 		<property name="validator" ref="timeDataValidator"/>
 	</bean>
 	
-	<bean id="moonDataProcessor" class="org.springframework.batch.item.validator.ValidatingItemProcessor">
+	<bean id="moonDataProcessor" class="org.springframework.batch.infrastructure.item.validator.ValidatingItemProcessor">
 		<property name="filter" value="false" />
 		<property name="validator" ref="moonDataValidator"/>
 	</bean>

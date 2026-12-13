@@ -1,7 +1,7 @@
 package net.bounceme.chronos.suncalc.listener;
 
-import org.springframework.batch.core.SkipListener;
-import org.springframework.batch.item.file.FlatFileParseException;
+import org.springframework.batch.core.listener.SkipListener;
+import org.springframework.batch.infrastructure.item.file.FlatFileParseException;
 import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;

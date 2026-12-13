@@ -27,10 +27,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.JobParameter;
-import org.springframework.batch.core.JobParameters;
-import org.springframework.batch.item.ExecutionContext;
+import org.springframework.batch.core.job.JobExecution;
+import org.springframework.batch.core.job.parameters.JobParameter;
+import org.springframework.batch.core.job.parameters.JobParameters;
+import org.springframework.batch.infrastructure.item.ExecutionContext;
 
 import net.bounceme.chronos.suncalc.model.Execution;
 import net.bounceme.chronos.suncalc.model.Registro;
@@ -76,8 +76,8 @@ class MonthRegisterItemReaderTest {
 
     private void stubParams(Integer year, Integer month) {
         JobParameters params = mock(JobParameters.class);
-        JobParameter<Integer> yearParam  = (year  != null) ? new JobParameter<>(year,  Integer.class) : null;
-        JobParameter<Integer> monthParam = (month != null) ? new JobParameter<>(month, Integer.class) : null;
+        JobParameter<Integer> yearParam  = (year  != null) ? new JobParameter<>(YEAR_KEY, year,  Integer.class) : null;
+        JobParameter<Integer> monthParam = (month != null) ? new JobParameter<>(MONTH_KEY, month, Integer.class) : null;
         lenient().doReturn(yearParam).when(params).getParameter(YEAR_KEY);
         lenient().doReturn(monthParam).when(params).getParameter(MONTH_KEY);
         when(jobExecution.getJobParameters()).thenReturn(params);
