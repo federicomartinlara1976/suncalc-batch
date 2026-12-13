@@ -26,10 +26,10 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.JobParameter;
-import org.springframework.batch.core.JobParameters;
-import org.springframework.batch.item.ExecutionContext;
+import org.springframework.batch.core.job.JobExecution;
+import org.springframework.batch.core.job.parameters.JobParameter;
+import org.springframework.batch.core.job.parameters.JobParameters;
+import org.springframework.batch.infrastructure.item.ExecutionContext;
 
 import net.bounceme.chronos.suncalc.model.Execution;
 import net.bounceme.chronos.suncalc.model.Registro;
@@ -67,7 +67,7 @@ class FromDateRegisterItemReaderTest {
      * devuelve JobParameters con "fecha" = value.
      */
     private void stubFechaParam(String value) {
-        JobParameter<String> pDate = new JobParameter<>(value, String.class);
+        JobParameter<String> pDate = new JobParameter<>(DATE_PARAM, value, String.class);
         JobParameters params = mock(JobParameters.class);
         doReturn(pDate).when(params).getParameter(DATE_PARAM);
         when(jobExecution.getJobParameters()).thenReturn(params);

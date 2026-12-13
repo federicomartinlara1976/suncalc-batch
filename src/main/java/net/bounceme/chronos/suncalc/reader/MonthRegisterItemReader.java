@@ -3,8 +3,8 @@ package net.bounceme.chronos.suncalc.reader;
 import java.util.ArrayList;
 import java.util.Date;
 
-import org.springframework.batch.core.JobParameter;
-import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.job.parameters.JobParameter;
+import org.springframework.batch.core.job.parameters.JobParameters;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
@@ -41,8 +41,8 @@ public class MonthRegisterItemReader extends AbstractItemReader {
 		Assert.notNull(pMonth, "No se ha obtenido el mes");
 		Assert.notNull(pYear, "No se ha obtenido el año");
 
-		Integer year = (Integer) pYear.getValue();
-		Integer month = (Integer) pMonth.getValue();
+		Integer year = (Integer) pYear.value();
+		Integer month = (Integer) pMonth.value();
 
 		// Si es el mes y año actual, sólo hasta el día del mes actual
 		Date currentDate = new Date();
