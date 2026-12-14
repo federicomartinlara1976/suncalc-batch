@@ -7,7 +7,6 @@ import java.util.Objects;
 import org.springframework.batch.core.BatchStatus;
 import org.springframework.batch.core.ExitStatus;
 import org.springframework.batch.core.job.JobExecution;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import net.bounceme.chronos.notifications.services.NotificationService;
@@ -15,9 +14,12 @@ import net.bounceme.chronos.notifications.services.NotificationService;
 @Component
 public class ImportJobListener extends AbstractListener {
 	
-	@Autowired
 	private NotificationService notificationService;
 	
+	public ImportJobListener(NotificationService notificationService) {
+		this.notificationService = notificationService;
+	}
+
 	/**
 	 *
 	 */
