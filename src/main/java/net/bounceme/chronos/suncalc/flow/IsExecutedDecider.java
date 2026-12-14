@@ -24,11 +24,14 @@ import net.bounceme.chronos.suncalc.repository.ExecutionsRepository;
 @Slf4j
 public class IsExecutedDecider implements JobExecutionDecider {
 
-	@Autowired
 	private ExecutionsRepository executionsRepository;
 
-	@Autowired
 	private SimpleDateFormat dateFormat;
+	
+	public IsExecutedDecider(ExecutionsRepository executionsRepository, SimpleDateFormat dateFormat) {
+		this.executionsRepository = executionsRepository;
+		this.dateFormat = dateFormat;
+	}
 
 	@Override
 	public FlowExecutionStatus decide(JobExecution jobExecution, StepExecution stepExecution) {
