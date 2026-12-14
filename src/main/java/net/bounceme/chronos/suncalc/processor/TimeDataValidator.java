@@ -4,7 +4,6 @@ import java.text.SimpleDateFormat;
 import java.util.Objects;
 
 import org.springframework.batch.infrastructure.item.validator.Validator;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
@@ -24,12 +23,14 @@ import net.bounceme.chronos.suncalc.validation.ValidatorService;
 @Slf4j
 public class TimeDataValidator implements Validator<Registro<TimeData>> {
 
-	@Autowired
-	@Qualifier("dateFormat")
 	private SimpleDateFormat dateFormat;
 
-	@Autowired
 	private ValidatorService<TimeData> validatorService;
+
+	public TimeDataValidator(@Qualifier("dateFormat") SimpleDateFormat dateFormat, ValidatorService<TimeData> validatorService) {
+		this.dateFormat = dateFormat;
+		this.validatorService = validatorService;
+	}
 
 	@Override
 	public void validate(Registro<TimeData> value) {
